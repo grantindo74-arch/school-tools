@@ -26,12 +26,18 @@
 - `private-notes/` — Gitignored local folder for reference materials (create locally as needed; never commit).
 
 ## How to Run
-- TBD after the tech stack and project structure are finalized in `DESIGN-PLAN.md`.
+Run from `C:\Users\user\code\school-tools` (on Windows PowerShell, use `npm.cmd` instead of `npm` if ExecutionPolicy blocks `npm.ps1`):
+- Install dependencies: `npm.cmd install`
+- Local dev server: `npm.cmd run dev` (opens at `http://localhost:5173/school-tools/`)
+- Typecheck: `npm.cmd run typecheck`
+- Automated unit tests: `npm.cmd run test`
+- Production build: `npm.cmd run build`
+- Publish to GitHub Pages (after typecheck, test, build): `npm.cmd run deploy`
 
 ## Grading & Review Workflow (After Handwritten Photo Uploads)
 When handwritten notebook photos for an Assigned Daily Set are uploaded to the private Google Drive folder (`Antigravity/school-tools`):
 1. Download the photos into gitignored `private-notes/` (never commit them) and grade step-by-step against that `Set #`.
-2. Update `src/tools/math9/assignedSets.ts` to flip the completed set's `status` from `'assigned'` to `'reviewed'` with **strictly anonymous, math-only feedback** (worked solutions, procedural notes, focus takeaway — zero names, photos, or school details), and add the next tailored `assigned` set.
+2. Update `src/tools/math9/assignedSets.ts` to flip the completed set's `status` from `'assigned'` to `'reviewed'` with **strictly anonymous, math-only feedback** (worked solutions, procedural notes, focus takeaway — zero names, photos, or school details), add the next tailored `assigned` set, and then run `npm.cmd run typecheck`, `npm.cmd run test`, `npm.cmd run build`, and `npm.cmd run deploy`.
 3. Update the private running **Error Log** inside Google Drive (`Antigravity/school-tools`) to track recurring procedural patterns across sets.
 4. Provide a concise, student-friendly parent-ready summary in chat.
 

@@ -1,0 +1,30 @@
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .problem-card,
+  .sheet-header,
+  .checklist-card {
+    box-shadow: none;
+    break-inside: avoid;
+    border-color: #94a3b8;
+  }
+
+  .math-display,
+  .steps-box,
+  .dataset-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+  }
+}
