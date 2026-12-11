@@ -1,0 +1,36 @@
+# `school-tools` — Project Instructions & Single Source of Truth
+
+## Project Overview
+`school-tools` is an umbrella repository for focused, interactive high-school study and drill websites (starting with Grade 9 Honors Math and expanding later to Grade 11 courses and other subjects).
+
+- **Tool #1 (Current Priority)**: Grade 9 Honors Math drill web app focused on building procedural fluency and eliminating sign errors while supporting strong conceptual understanding.
+
+## Privacy Rule (Critical)
+- **Never commit personally identifying information (PII)** into tracked Git files — no real names, school names, ages, test grades, or scanned worksheets/tests.
+- Keep all local reference tests, syllabi, and family study notes inside `private-notes/` (which is listed in `.gitignore`) or in a private Google Drive folder.
+
+## Git & GitHub Account Rules
+- **Target GitHub Account**: `grantindo74-arch` (personal account — **NOT** `grantbuildswithai-creator`).
+- **Repo-Local Git Identity**: Configured in `.git/config` as `grantindo74-arch <grantindo74@gmail.com>`.
+- **Before creating a remote repo or pushing**: Run `gh auth switch --user grantindo74-arch` and verify with `gh auth status` so commits and pushes always use the personal account.
+- **Remote Repo Status**: Pending visibility & hosting decision (public repo + GitHub Pages vs. private repo + Cloudflare Pages / Vercel / Netlify).
+- **Google Drive Folder**: Not yet created (pending account confirmation; the connected `gdrive` plugin on this machine is currently linked to `grantbuildswithai@gmail.com`).
+
+## Project Files
+- `AGENTS.md` — Single source of truth for project rules, structure, and setup.
+- `CLAUDE.md` — Pointer to `AGENTS.md` for Claude Code.
+- `DESIGN-PLAN.md` — Architecture blueprint, open design questions, dated decisions, and pre-written pass/fail test plan.
+- `HANDOFF.md` — Session-to-session state and exact next steps.
+- `README.md` — Privacy-safe project overview.
+- `.gitignore` — Excludes OS files, secrets, build outputs, and `private-notes/`.
+- `private-notes/` — Gitignored local folder for reference materials (create locally as needed; never commit).
+
+## How to Run
+- TBD after the tech stack and project structure are finalized in `DESIGN-PLAN.md`.
+
+## Workflow Rules
+- Follow the global workflow rules:
+  - Complete the Grill-Me discovery and get explicit user approval on `DESIGN-PLAN.md` before building app code.
+  - Record important decisions with dates in `DESIGN-PLAN.md` (or `AGENTS.md`).
+  - Update `HANDOFF.md` at the end of a work session.
+  - On Windows PowerShell, use `npm.cmd` instead of `npm` if PowerShell ExecutionPolicy blocks `npm.ps1`.

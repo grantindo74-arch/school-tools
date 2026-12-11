@@ -1,0 +1,24 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+
+# Local Private Family Materials (tests, syllabi, notes — never commit)
+private-notes/
+
+# Web / JS / Python Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.vite/
+.next/
+__pycache__/
+.venv/
+*.log
