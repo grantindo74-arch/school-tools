@@ -12,7 +12,7 @@ Build `school-tools`, an organized home for lightweight, targeted high-school st
 - TBD during the Grill-Me discovery interview (tech stack, single multi-tool site vs. sub-apps, math rendering/checking approach).
 
 ## Open Decisions to Resolve in Grill-Me
-1. **Repo Visibility & Hosting**: Public GitHub repo + GitHub Pages (keeping Git history strictly free of PII) vs. Private GitHub repo + free static hosting (Cloudflare Pages / Vercel / Netlify), plus Google Drive folder preference.
+1. **Repo Visibility & Hosting** *(Resolved 2026-12-11)*: Public GitHub repo `grantindo74-arch/school-tools` for GitHub Pages hosting, keeping Git history strictly free of PII, paired with private Google Drive folder `Antigravity/school-tools` under `grantbuildswithai@gmail.com`.
 2. **Grade 9 Honors Math Topics & Error Patterns**: Exact unit topics from the recent test and upcoming units, plus specific procedural/sign error patterns to target first.
 3. **Drill Format & UX**: Fast problem-by-problem reps (scratch paper + final answer), step-by-step intermediate line checking, "spot the sign/procedural error" challenges, or a mix.
 4. **Device & Session Style**: Primary device (laptop, tablet/iPad, phone) and typical session length (short daily 5–10 min reps vs. longer test-prep sets).
@@ -35,3 +35,4 @@ Build `school-tools`, an organized home for lightweight, targeted high-school st
 
 ## Dated Decisions Log
 - **2026-12-11**: Initialized local repo framework under `grantindo74-arch` local git identity (`grantindo74@gmail.com`); kept all tracked files free of personal identifying info; deferred remote GitHub repo and Google Drive setup until visibility/hosting and Drive account decisions are confirmed.
+- **2026-12-11**: Created public GitHub repo `https://github.com/grantindo74-arch/school-tools` (targeting GitHub Pages hosting with strict no-PII Git history) and private Google Drive folder `Antigravity/school-tools` (`17UHbQ4V2pdeoH2JXiQT7bF2qQ0f5KPFS`) under `grantbuildswithai@gmail.com`.
