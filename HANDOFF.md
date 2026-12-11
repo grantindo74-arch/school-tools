@@ -5,12 +5,14 @@
 - **Tool**: Antigravity
 
 ## Current State
-- **Local Repo Initialized**: Git repository initialized on branch `main` at `C:\Users\user\code\school-tools` with repo-local identity set to `grantindo74-arch <grantindo74@gmail.com>`.
-- **Framework Files Created**: `AGENTS.md`, `CLAUDE.md`, `DESIGN-PLAN.md`, `HANDOFF.md`, `README.md`, and `.gitignore` (with `private-notes/` excluded from Git).
 - **Remote / Cloud State**:
   - Public GitHub repo live at `https://github.com/grantindo74-arch/school-tools` (branch `main` pushed; GitHub Pages hosting planned).
   - Private Google Drive folder `Antigravity/school-tools` created on `grantbuildswithai@gmail.com` (`Shared: false`, URL: `https://drive.google.com/drive/folders/17UHbQ4V2pdeoH2JXiQT7bF2qQ0f5KPFS`).
+- **Discovery & Blueprint**:
+  - Analyzed reference assessment materials stored locally in gitignored `private-notes/` (never tracked in Git).
+  - Complete v1 blueprint written in `DESIGN-PLAN.md` (5 Grade 9 Honors Math procedural fluency modules, Vite + React + TypeScript + KaTeX + Vitest stack, seeded `Set #` Paper Drill Sheets for notebook + Google Drive photo grading, no progress tracker in v1) and awaiting explicit user approval.
 
 ## Exact Next Steps
-1. Complete the Grill-Me discovery interview for the `school-tools` hub structure and Tool #1 (Grade 9 Honors Math topics/error patterns, drill format, device/session style, and progress tracking).
-2. Finalize `DESIGN-PLAN.md` (including Definition of Done & Test Plan) and obtain user approval before writing application code.
+1. Confirm whether v1 stays scoped to the 5 Algebra/Quadratics procedural fluency modules or should also include an upcoming Unit 4 topic.
+2. Obtain explicit user approval on `DESIGN-PLAN.md` before scaffolding or writing any application code.
+3. Once approved, scaffold the Vite + React + TypeScript + KaTeX + Vitest app, build and test the math checking engine and 5 modules, and verify locally before publishing to GitHub Pages.
