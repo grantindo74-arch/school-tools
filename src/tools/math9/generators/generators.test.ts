@@ -17,16 +17,14 @@ import {
   genWeightedOrMissingMean,
 } from './statistics';
 
-describe('Assigned Daily Sets (Set #01)', () => {
-  it('ships Set #01 as assigned, Algebra & Quadratics only, with zero spoilers', () => {
+describe('Assigned Daily Sets (Set #01 Reviewed & Set #02 Assigned)', () => {
+  it('marks Set #01 as reviewed with complete anonymous feedback and exact Q1-Q4 math', () => {
     const set01 = ASSIGNED_SETS.find((s) => s.id === 'SET-01');
     expect(set01).toBeDefined();
-    expect(set01?.status).toBe('assigned');
-    expect(set01?.review).toBeUndefined();
-    expect(set01?.problems).toHaveLength(4);
-
-    const totalMarks = set01?.problems.reduce((sum, p) => sum + p.marks, 0);
-    expect(totalMarks).toBe(17);
+    expect(set01?.status).toBe('reviewed');
+    expect(set01?.review).toBeDefined();
+    expect(set01?.review?.problemFeedback).toHaveLength(4);
+    expect(Object.keys(set01?.review?.solutions ?? {})).toHaveLength(4);
 
     // Independent verification of Set #01 exact math:
     // Q1: 3/(x-2) - x/(x+2) = 12/(x^2 - 4) -> x = 3 valid, x = 2 extraneous
@@ -40,6 +38,35 @@ describe('Assigned Daily Sets (Set #01)', () => {
     // Q4b: (1, 5) on y - 10 = x(x - 6) and NOT on y - 4 = x(4 - x)
     expect(5 - 10).toBe(1 * (1 - 6));
     expect(5 - 4).not.toBe(1 * (4 - 1));
+  });
+
+  it('ships Set #02 as assigned, Algebra & Quadratics only, with zero spoilers and exact Q1-Q4 math', () => {
+    const set02 = ASSIGNED_SETS.find((s) => s.id === 'SET-02');
+    expect(set02).toBeDefined();
+    expect(set02?.status).toBe('assigned');
+    expect(set02?.review).toBeUndefined();
+    expect(set02?.problems).toHaveLength(4);
+
+    const totalMarks = set02?.problems.reduce((sum, p) => sum + p.marks, 0);
+    expect(totalMarks).toBe(17);
+
+    // Independent verification of Set #02 exact math:
+    // Q1: 4/(x-3) - x/(x+3) = 24/(x^2 - 9) -> x = 4 valid, x = 3 extraneous
+    expect(4 / (4 - 3) - 4 / (4 + 3)).toBeCloseTo(24 / (16 - 9));
+    // Q2: 3x^2 - 18x = 15 -> x = 3 +/- sqrt(14)
+    const x2Pos = 3 + Math.sqrt(14);
+    const x2Neg = 3 - Math.sqrt(14);
+    expect(3 * x2Pos * x2Pos - 18 * x2Pos).toBeCloseTo(15);
+    expect(3 * x2Neg * x2Neg - 18 * x2Neg).toBeCloseTo(15);
+    // Q3: (2, 7) fails Eq 1 (y + 3 = x(x + 2)) and satisfies Eq 2 (y - 1 = x(5 - x))
+    expect(7 + 3).not.toBe(2 * (2 + 2));
+    expect(7 - 1).toBe(2 * (5 - 2));
+    // Q4a: (k + 4)^2 - 64 < 0 -> -12 < k < 4
+    expect((-12 + 4) ** 2 - 64).toBe(0);
+    expect((4 + 4) ** 2 - 64).toBe(0);
+    expect((0 + 4) ** 2 - 64).toBeLessThan(0);
+    // Q4b: 2w + l = 120 -> w = 30, l = 60, A = 1800
+    expect(-2 * 30 * 30 + 120 * 30).toBe(1800);
   });
 });
 
