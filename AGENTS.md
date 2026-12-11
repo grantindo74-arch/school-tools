@@ -28,6 +28,13 @@
 ## How to Run
 - TBD after the tech stack and project structure are finalized in `DESIGN-PLAN.md`.
 
+## Grading & Review Workflow (After Handwritten Photo Uploads)
+When handwritten notebook photos for an Assigned Daily Set are uploaded to the private Google Drive folder (`Antigravity/school-tools`):
+1. Download the photos into gitignored `private-notes/` (never commit them) and grade step-by-step against that `Set #`.
+2. Update `src/tools/math9/assignedSets.ts` to flip the completed set's `status` from `'assigned'` to `'reviewed'` with **strictly anonymous, math-only feedback** (worked solutions, procedural notes, focus takeaway — zero names, photos, or school details), and add the next tailored `assigned` set.
+3. Update the private running **Error Log** inside Google Drive (`Antigravity/school-tools`) to track recurring procedural patterns across sets.
+4. Provide a concise, student-friendly parent-ready summary in chat.
+
 ## Workflow Rules
 - Follow the global workflow rules:
   - Complete the Grill-Me discovery and get explicit user approval on `DESIGN-PLAN.md` before building app code.
