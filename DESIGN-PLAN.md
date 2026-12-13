@@ -1,7 +1,7 @@
 # `school-tools` — Design Plan
 
-- **Status**: Final Blueprint (Grill-Me Complete) — Awaiting Final Go-Ahead to Build
-- **Last Updated**: 2026-12-11
+- **Status**: v1 Built & Live (built and deployed 2026-12-11) — now in the ongoing grading cycle; see `HANDOFF.md` for current set status
+- **Last Updated**: 2026-12-13
 
 ## Goal
 1. **Extensible Multi-Tool Course Hub (`school-tools`)**: Build a clean **Course Hub** landing page (`#/`) hosted free on GitHub Pages (`https://grantindo74-arch.github.io/school-tools/`) with Grade 9 Honors Math active in v1 and clean room for future Grade 11 courses.
@@ -38,7 +38,7 @@
 - **Typed Assigned-Set Data Model (`src/tools/math9/assignedSets.ts`)**: Schema supporting `status: 'assigned' | 'reviewed'`, problem prompts, calculator badges, mark values, and an optional anonymous `review` block (step-by-step procedural notes, worked KaTeX solutions, and focus takeaway) so grading & publishing a new set is a single clean, type-checked edit.
 - **Extra Practice Engine (`src/math/` & `src/tools/math9/generators/`)**: Deterministic seeded PRNG, `Set #` encoder/decoder (`H9-MIX-XXXX`, `H9-ALG-XXXX`, `H9-STAT-XXXX`, `H9-1Q-XXXX`), exact fraction/radical/3-sig-fig formatters, and generators for both Algebra/Quadratics and Core Descriptive Statistics.
 - **Automated Testing**: Vitest unit tests verifying `assignedSets.ts` schema & math, deterministic `Set #` reproducibility, and mathematical accuracy across 200+ randomized seeds per generator.
-- **Deployment**: GitHub Actions workflow deploying Vite's `dist/` output to GitHub Pages automatically on push to `main`.
+- **Deployment**: Manual `npm.cmd run deploy` (`scripts/deploy-pages.mjs`) force-pushes the already-built `dist/` folder to the `gh-pages` branch, which GitHub Pages serves. Pushing to `main` does **not** deploy; run `typecheck`, `test`, and `build` first. *(Replaced the original GitHub Actions plan on 2026-12-11 — see Dated Decisions Log.)*
 
 ## Implementation Steps
 1. Scaffold Vite + React + TypeScript + KaTeX + Vitest inside `C:\Users\user\code\school-tools` with `base: '/school-tools/'` and `npm.cmd` scripts (`dev`, `build`, `test`, `typecheck`).
