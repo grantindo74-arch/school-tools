@@ -45,4 +45,18 @@ describe('AssignedSetsView', () => {
       screen.queryByText(/Pre-Submit Exam-Hygiene Checklist/i),
     ).not.toBeInTheDocument();
   });
+
+  it('switches across Set #03 through Set #06 with zero spoilers and clean KaTeX rendering', () => {
+    render(<AssignedSetsView sets={ASSIGNED_SETS} />);
+
+    for (const label of ['Set #03', 'Set #04', 'Set #05', 'Set #06']) {
+      fireEvent.click(
+        screen.getByRole('button', { name: new RegExp(`${label} · Assigned`, 'i') }),
+      );
+      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.getByText('Assigned — Problems Only')).toBeInTheDocument();
+      expect(screen.queryByText(/Worked Solution/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Graded Review/i)).not.toBeInTheDocument();
+    }
+  });
 });

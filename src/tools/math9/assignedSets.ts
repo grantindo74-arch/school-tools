@@ -355,4 +355,525 @@ export const ASSIGNED_SETS: AssignedSet[] = [
       },
     ],
   },
+  {
+    id: 'SET-03',
+    label: 'Set #03',
+    title: 'Mixed Daily Fluency — Negative Factors & Intro to Statistics',
+    topicScope: 'Algebra/Quadratics + Statistics',
+    estimatedMinutes: 15,
+    status: 'assigned',
+    instructions:
+      'Write Set #03 at the top of your notebook page. Show every algebraic and sorting step clearly, obey Calculator / No Calculator badges, and round non-exact answers to 3 significant figures with units.',
+    problems: [
+      {
+        id: 'set03-q1',
+        number: 1,
+        title: 'Rational Quadratic — Standard Form & Restrictions',
+        topicTag: 'Standard Form & Extraneous Roots',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Solve the following rational equation completely by hand. First state the excluded values of x, then rewrite the equation equal to 0 before solving, and check your candidate roots against the restrictions.',
+          },
+          {
+            kind: 'math',
+            latex: '\\frac{5}{x - 2} - \\frac{x}{x + 2} = \\frac{20}{x^2 - 4}',
+          },
+        ],
+      },
+      {
+        id: 'set03-q2',
+        number: 2,
+        title: 'Completing the Square with Negative Leading Factor',
+        topicTag: 'Equation Balancing (a = -2)',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Consider the quadratic equation:',
+          },
+          {
+            kind: 'math',
+            latex: '-2x^2 + 16x = 18',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [1 mark]',
+            text: 'After factoring out −2 to write −2(x² − 8x) = 18, when you add +16 inside the parentheses, what exact number must be added to the right-hand side (18), and why? Explain in one clear sentence.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [3 marks]',
+            text: 'Solve −2x² + 16x = 18 completely by completing the square. Express your answer in simplest radical form.',
+          },
+        ],
+      },
+      {
+        id: 'set03-q3',
+        number: 3,
+        title: 'Unsorted Dataset — Quartiles, IQR & Outlier Fences',
+        topicTag: 'Sorting & Outlier Fences',
+        marks: 5,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Nine quiz scores (in points) are recorded below:',
+          },
+          {
+            kind: 'dataset',
+            label: 'Scores (n = 9)',
+            values: [35, 19, 28, 62, 24, 31, 22, 26, 30],
+            unit: 'points',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [3 marks]',
+            text: 'Sort the data and find the Median, lower quartile (Q₁), upper quartile (Q₃), and interquartile range (IQR) using the exclusive median-split method. Include units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'Calculate BOTH the lower and upper outlier fences (Q₁ − 1.5·IQR and Q₃ + 1.5·IQR) and state clearly whether any outliers exist.',
+          },
+        ],
+      },
+      {
+        id: 'set03-q4',
+        number: 4,
+        title: 'Linear Scaling & Negative Multiplier Effect on Spread',
+        topicTag: 'Linear Transform y = ax + b',
+        marks: 4,
+        calculator: 'calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'A dataset X (in points) has Mean = 32 points, Median = 30 points, IQR = 8 points, and Standard Deviation (SD) = 4.5 points. Every value x is transformed using:',
+          },
+          {
+            kind: 'math',
+            latex: 'y = -2x + 15',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [3 marks]',
+            text: 'Find the new Mean, Median, IQR, and Standard Deviation for Y. Include units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [1 mark]',
+            text: 'Explain in one clear sentence why the new Standard Deviation is positive even though the multiplier is −2.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'SET-04',
+    label: 'Set #04',
+    title: 'Mixed Daily Fluency — Distribution Bugs, Grouped Mean & Weights',
+    topicScope: 'Algebra/Quadratics + Statistics',
+    estimatedMinutes: 15,
+    status: 'assigned',
+    instructions:
+      'Write Set #04 at the top of your notebook page. Show every distribution line, write full one-sentence explanations when asked, and round grouped/weighted means to 3 significant figures with units.',
+    problems: [
+      {
+        id: 'set04-q1',
+        number: 1,
+        title: 'Spot the Bug & Fix — Rational Negative Distribution',
+        topicTag: 'Negative Distribution & Extraneous Roots',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'A student attempted to solve the rational equation below (where x ≠ 4, −4):',
+          },
+          {
+            kind: 'math',
+            latex: '\\frac{2}{x - 4} - \\frac{x}{x + 4} = \\frac{16}{x^2 - 16}',
+          },
+          {
+            kind: 'steps',
+            steps: [
+              { stepNum: 1, latex: '2(x + 4) - x(x - 4) = 16' },
+              { stepNum: 2, latex: '2x + 8 - x^2 - 4x = 16' },
+              { stepNum: 3, latex: '-x^2 - 2x - 8 = 0' },
+              {
+                stepNum: 4,
+                latex: 'x^2 + 2x + 8 = 0 \\implies \\text{No real solutions}',
+              },
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [1 mark]',
+            text: 'Identify the exact step number where the error begins and explain what went wrong in one sentence.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [3 marks]',
+            text: 'Fix the error, rewrite the equation equal to 0 cleanly, solve, and check excluded values.',
+          },
+        ],
+      },
+      {
+        id: 'set04-q2',
+        number: 2,
+        title: 'Compound Discriminant with Leading Coefficient a = 2',
+        topicTag: 'Compound Substitution & ± Bounds',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Consider the quadratic function where k is a real constant:',
+          },
+          {
+            kind: 'math',
+            latex: 'f(x) = 2x^2 + (k - 3)x + 8',
+          },
+          {
+            kind: 'subpart',
+            label: 'i) [2 marks]',
+            text: 'Find all exact value(s) of k for which f(x) has exactly one real root.',
+          },
+          {
+            kind: 'subpart',
+            label: 'ii) [2 marks]',
+            text: 'Show the discriminant inequality line clearly and find the exact range of values of k for which f(x) has two distinct real roots.',
+          },
+        ],
+      },
+      {
+        id: 'set04-q3',
+        number: 3,
+        title: 'Grouped Frequency Table — Midpoints & Total Frequency',
+        topicTag: 'Grouped Mean & 3 Sig Figs',
+        marks: 5,
+        calculator: 'calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'The table summarizes daily commute times (in minutes) for 41 students.',
+          },
+          {
+            kind: 'table',
+            headers: ['Commute Time t (minutes)', 'Frequency (f)'],
+            rows: [
+              ['10 ≤ t < 20', '6'],
+              ['20 ≤ t < 30', '12'],
+              ['30 ≤ t < 40', '11'],
+              ['40 ≤ t < 50', '7'],
+              ['50 ≤ t < 60', '5'],
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [1 mark]',
+            text: 'List the 5 class midpoints (m).',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [3 marks]',
+            text: 'Show Σf and Σ(f · m) clearly, then estimate the mean commute time to 3 significant figures. Include units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'c) [1 mark]',
+            text: 'Explain in one short sentence why this calculated mean is only an estimate.',
+          },
+        ],
+      },
+      {
+        id: 'set04-q4',
+        number: 4,
+        title: 'Spot the Stats Bug & Fix — Combined Group Means',
+        topicTag: 'Weighted Mean Across Unequal Groups',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Group A (12 runners) had a mean sprint time of 42.0 seconds, and Group B (18 runners) had a mean sprint time of 37.0 seconds. A student wrote:',
+          },
+          {
+            kind: 'steps',
+            steps: [
+              { stepNum: 1, latex: '\\bar{x}_A = 42.0,\\quad \\bar{x}_B = 37.0' },
+              {
+                stepNum: 2,
+                latex: '\\bar{x}_{\\text{all}} = \\frac{42.0 + 37.0}{2}',
+              },
+              { stepNum: 3, latex: '\\bar{x}_{\\text{all}} = 39.5\\text{ seconds}' },
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [1 mark]',
+            text: 'Identify where the error begins and explain why in one sentence.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [3 marks]',
+            text: 'Calculate the true combined mean sprint time across all 30 runners. Include units.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'SET-05',
+    label: 'Set #05',
+    title: 'Mixed Daily Fluency — Balancing, Full Proofs & Even-n Outliers',
+    topicScope: 'Algebra/Quadratics + Statistics',
+    estimatedMinutes: 15,
+    status: 'assigned',
+    instructions:
+      'Write Set #05 at the top of your notebook page. Check BOTH equations in Q2, compute BOTH outlier fences in Q3, and keep exact units on every statistical answer.',
+    problems: [
+      {
+        id: 'set05-q1',
+        number: 1,
+        title: 'Spot the Bug & Fix — Completing the Square (a = 2)',
+        topicTag: 'Equation Balancing (a ≠ 1)',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'A student attempted to solve 2x² − 20x = 14 by completing the square:',
+          },
+          {
+            kind: 'steps',
+            steps: [
+              { stepNum: 1, latex: '2(x^2 - 10x) = 14' },
+              { stepNum: 2, latex: '2(x - 5)^2 = 14' },
+              { stepNum: 3, latex: '(x - 5)^2 = 7' },
+              { stepNum: 4, latex: 'x = 5 \\pm \\sqrt{7}' },
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [1 mark]',
+            text: 'Identify the step number where the error begins, state the exact number missing from the right-hand side, and explain why.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [3 marks]',
+            text: 'Fix the error and solve 2x² − 20x = 14 completely in simplest radical form.',
+          },
+        ],
+      },
+      {
+        id: 'set05-q2',
+        number: 2,
+        title: 'Complete Two-Equation System Point Proof',
+        topicTag: 'Multi-Part Verification',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Consider the non-linear system of equations and the test point (3, 5):',
+          },
+          {
+            kind: 'math',
+            latex: '\\begin{cases} y - 5 = x(x - 3) \\\\ y + 1 = x(5 - x) \\end{cases}',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [2 marks]',
+            text: 'Substitute (3, 5) into BOTH Equation 1 and Equation 2, showing LHS and RHS clearly for each.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'State clearly which graph(s) the point (3, 5) lies on AND whether (3, 5) is a solution to the system.',
+          },
+        ],
+      },
+      {
+        id: 'set05-q3',
+        number: 3,
+        title: 'Even-Sample Quartiles, IQR & Lower Outlier Check',
+        topicTag: 'Sorting & Outlier Fences (Even n)',
+        marks: 5,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Ten stem lengths (in cm) are measured below:',
+          },
+          {
+            kind: 'dataset',
+            label: 'Lengths (n = 10)',
+            values: [44, 48, 12, 46, 52, 42, 50, 45, 49, 47],
+            unit: 'cm',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [3 marks]',
+            text: 'Sort the data and find the Median, Q₁, Q₃, and IQR using the exclusive median-split method. Include units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'Calculate BOTH the lower and upper outlier fences and state clearly whether any outliers exist.',
+          },
+        ],
+      },
+      {
+        id: 'set05-q4',
+        number: 4,
+        title: 'Reverse Mean & Additive Shift Invariance',
+        topicTag: 'Total Sum & Center vs. Spread',
+        marks: 4,
+        calculator: 'calc',
+        parts: [
+          {
+            kind: 'subpart',
+            label: 'a) [2 marks]',
+            text: 'Six lap times (in seconds) have an exact mean of 54.5 seconds. Five of the lap times are 51, 56, 53, 58, and 52. Show your algebraic setup and find the sixth lap time with units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'A timing calibration subtracts 2.5 seconds from every lap time (y = x − 2.5). State the new Mean (with units) and explain in one sentence what happens to the Standard Deviation.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'SET-06',
+    label: 'Set #06',
+    title: 'Mixed Daily Fluency — Cumulative Algebra & Statistics Check',
+    topicScope: 'Algebra/Quadratics + Statistics',
+    estimatedMinutes: 15,
+    status: 'assigned',
+    instructions:
+      'Write Set #06 at the top of your notebook page. Watch every negative sign, transformation order, Σf denominator, and final unit.',
+    problems: [
+      {
+        id: 'set06-q1',
+        number: 1,
+        title: 'Rational Quadratic — Full Sign & Domain Check',
+        topicTag: 'Standard Form & Extraneous Roots',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Solve the following rational equation completely by hand. List excluded values first, rearrange cleanly to = 0 before solving, and verify your final answer against the domain restrictions.',
+          },
+          {
+            kind: 'math',
+            latex: '\\frac{6}{x - 4} - \\frac{x}{x + 4} = \\frac{48}{x^2 - 16}',
+          },
+        ],
+      },
+      {
+        id: 'set06-q2',
+        number: 2,
+        title: 'Vertex Form Balancing (a = −2), Order & Range',
+        topicTag: 'Completing the Square & Transformation Order',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'Consider the quadratic function:',
+          },
+          {
+            kind: 'math',
+            latex: 'g(x) = -2x^2 - 12x - 13',
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [2 marks]',
+            text: 'Rewrite g(x) in vertex form a(x − h)² + k by completing the square. Watch the −2 factor carefully.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'List the exact sequence of geometric transformations (in valid order) that maps y = x² onto g(x), and state the Range of g(x) in set notation.',
+          },
+        ],
+      },
+      {
+        id: 'set06-q3',
+        number: 3,
+        title: 'Grouped Mean & Negative Linear SD Scaling',
+        topicTag: 'Midpoints, 3 Sig Figs & |a| Scaling',
+        marks: 5,
+        calculator: 'calc',
+        parts: [
+          {
+            kind: 'text',
+            text: 'The table summarizes weekly study hours (h) for 36 students.',
+          },
+          {
+            kind: 'table',
+            headers: ['Weekly Study Time h (hours)', 'Frequency (f)'],
+            rows: [
+              ['0 ≤ h < 4', '5'],
+              ['4 ≤ h < 8', '11'],
+              ['8 ≤ h < 12', '12'],
+              ['12 ≤ h < 16', '6'],
+              ['16 ≤ h < 20', '2'],
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'a) [3 marks]',
+            text: 'Find the class midpoints, show Σf and Σ(f · m) clearly, and estimate the mean weekly study time to 3 significant figures. Include units.',
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'Minutes away from a 600-minute target are given by d = 600 − 60h. If the original standard deviation is SD_h = 4.1 hours, find the new standard deviation SD_d in minutes.',
+          },
+        ],
+      },
+      {
+        id: 'set06-q4',
+        number: 4,
+        title: 'Stats Bug Check & Circular Sector Optimization Units',
+        topicTag: 'Σf Check & Exact Units',
+        marks: 4,
+        calculator: 'no-calc',
+        parts: [
+          {
+            kind: 'subpart',
+            label: 'a) [2 marks]',
+            text: 'For 25 measurements (cm) with midpoints 5, 15, 25, 35 and frequencies 4, 9, 8, 4, a student wrote the steps below. Identify where the error begins, explain why, and calculate the true estimated mean to 3 significant figures with units.',
+          },
+          {
+            kind: 'steps',
+            steps: [
+              { stepNum: 1, latex: '\\text{Midpoints: } 5,\\; 15,\\; 25,\\; 35' },
+              {
+                stepNum: 2,
+                latex: '\\sum(f \\cdot m) = 4(5) + 9(15) + 8(25) + 4(35) = 495',
+              },
+              {
+                stepNum: 3,
+                latex: '\\bar{x} \\approx \\frac{495}{4} = 123.75\\text{ cm}',
+              },
+            ],
+          },
+          {
+            kind: 'subpart',
+            label: 'b) [2 marks]',
+            text: 'A circular-sector dog park uses 80 meters of fencing along two radii r and one arc length s (so 2r + s = 80), with area A = ½rs. Express A(r) in terms of r, find optimal r and s, and calculate the maximum area. Include exact units on every answer.',
+          },
+        ],
+      },
+    ],
+  },
 ];

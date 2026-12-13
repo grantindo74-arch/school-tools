@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createRng, type SetMode } from '../../../math/prng';
+import {
+  applyLinearTransform,
+  computeFiveNumberSummary,
+  computeGroupedMean,
+} from '../../../math/stats';
 import { ASSIGNED_SETS } from '../assignedSets';
 import {
   genCompletingSquareOrBug,
@@ -67,6 +72,101 @@ describe('Assigned Daily Sets (Set #01 Reviewed & Set #02 Assigned)', () => {
     expect((0 + 4) ** 2 - 64).toBeLessThan(0);
     // Q4b: 2w + l = 120 -> w = 30, l = 60, A = 1800
     expect(-2 * 30 * 30 + 120 * 30).toBe(1800);
+  });
+
+  it('ships Set #03 through Set #06 as assigned Mixed reps with zero spoilers and exact math', () => {
+    for (const id of ['SET-03', 'SET-04', 'SET-05', 'SET-06']) {
+      const set = ASSIGNED_SETS.find((s) => s.id === id);
+      expect(set).toBeDefined();
+      expect(set?.status).toBe('assigned');
+      expect(set?.review).toBeUndefined();
+      expect(set?.problems).toHaveLength(4);
+      expect(set?.problems.reduce((sum, p) => sum + p.marks, 0)).toBe(17);
+    }
+
+    // Set #03 exact math:
+    // Q1: 5/(x-2) - x/(x+2) = 20/(x^2-4) -> x = 5 (x = 2 extraneous)
+    expect(5 / (5 - 2) - 5 / (5 + 2)).toBeCloseTo(20 / (25 - 4));
+    // Q2: -2x^2 + 16x = 18 -> x = 4 +/- sqrt(7)
+    const s3x2 = 4 + Math.sqrt(7);
+    expect(-2 * s3x2 * s3x2 + 16 * s3x2).toBeCloseTo(18);
+    // Q3: odd-n quartiles & fences
+    const s3q3 = computeFiveNumberSummary([35, 19, 28, 62, 24, 31, 22, 26, 30]);
+    expect(s3q3.median).toBe(28);
+    expect(s3q3.q1).toBe(23);
+    expect(s3q3.q3).toBe(33);
+    expect(s3q3.iqr).toBe(10);
+    expect(s3q3.lowerFence).toBe(8);
+    expect(s3q3.upperFence).toBe(48);
+    expect(s3q3.outliers).toEqual([62]);
+    // Q4: y = -2x + 15
+    const s3q4 = applyLinearTransform({ mean: 32, median: 30, iqr: 8, sd: 4.5 }, -2, 15);
+    expect(s3q4.mean).toBe(-49);
+    expect(s3q4.median).toBe(-45);
+    expect(s3q4.iqr).toBe(16);
+    expect(s3q4.sd).toBe(9);
+
+    // Set #04 exact math:
+    // Q1: 2/(x-4) - x/(x+4) = 16/(x^2-16) -> x = 2 (x = 4 extraneous)
+    expect(2 / (2 - 4) - 2 / (2 + 4)).toBeCloseTo(16 / (4 - 16));
+    // Q2: f(x) = 2x^2 + (k-3)x + 8 -> (k-3)^2 - 64 = 0 -> k = 11, -5
+    expect((11 - 3) ** 2 - 4 * 2 * 8).toBe(0);
+    expect((-5 - 3) ** 2 - 4 * 2 * 8).toBe(0);
+    // Q3: grouped mean
+    const s4q3 = computeGroupedMean([
+      { lower: 10, upper: 20, freq: 6 },
+      { lower: 20, upper: 30, freq: 12 },
+      { lower: 30, upper: 40, freq: 11 },
+      { lower: 40, upper: 50, freq: 7 },
+      { lower: 50, upper: 60, freq: 5 },
+    ]);
+    expect(s4q3.totalFreq).toBe(41);
+    expect(s4q3.sumFM).toBe(1365);
+    expect(s4q3.mean3sf).toBe('33.3');
+    // Q4: weighted mean
+    expect((12 * 42 + 18 * 37) / 30).toBe(39);
+
+    // Set #05 exact math:
+    // Q1: 2x^2 - 20x = 14 -> x = 5 +/- 4*sqrt(2)
+    const s5x1 = 5 + 4 * Math.sqrt(2);
+    expect(2 * s5x1 * s5x1 - 20 * s5x1).toBeCloseTo(14);
+    // Q2: (3, 5) satisfies both y - 5 = x(x - 3) and y + 1 = x(5 - x)
+    expect(5 - 5).toBe(3 * (3 - 3));
+    expect(5 + 1).toBe(3 * (5 - 3));
+    // Q3: even-n quartiles & lower outlier
+    const s5q3 = computeFiveNumberSummary([44, 48, 12, 46, 52, 42, 50, 45, 49, 47]);
+    expect(s5q3.median).toBe(46.5);
+    expect(s5q3.q1).toBe(44);
+    expect(s5q3.q3).toBe(49);
+    expect(s5q3.iqr).toBe(5);
+    expect(s5q3.lowerFence).toBe(36.5);
+    expect(s5q3.upperFence).toBe(56.5);
+    expect(s5q3.outliers).toEqual([12]);
+    // Q4: reverse mean
+    expect(6 * 54.5 - (51 + 56 + 53 + 58 + 52)).toBe(57);
+
+    // Set #06 exact math:
+    // Q1: 6/(x-4) - x/(x+4) = 48/(x^2-16) -> x = 6 (x = 4 extraneous)
+    expect(6 / (6 - 4) - 6 / (6 + 4)).toBeCloseTo(48 / (36 - 16));
+    // Q2: -2(x+3)^2 + 5 === -2x^2 - 12x - 13
+    for (const x of [-4, 0, 2.5]) {
+      expect(-2 * (x + 3) ** 2 + 5).toBeCloseTo(-2 * x * x - 12 * x - 13);
+    }
+    // Q3: grouped mean + linear SD transform
+    const s6q3 = computeGroupedMean([
+      { lower: 0, upper: 4, freq: 5 },
+      { lower: 4, upper: 8, freq: 11 },
+      { lower: 8, upper: 12, freq: 12 },
+      { lower: 12, upper: 16, freq: 6 },
+      { lower: 16, upper: 20, freq: 2 },
+    ]);
+    expect(s6q3.totalFreq).toBe(36);
+    expect(s6q3.sumFM).toBe(316);
+    expect(s6q3.mean3sf).toBe('8.78');
+    expect(Math.abs(-60) * 4.1).toBeCloseTo(246);
+    // Q4a & Q4b: grouped mean bug fix + sector max area
+    expect(495 / 25).toBeCloseTo(19.8);
+    expect(-20 * 20 + 40 * 20).toBe(400);
   });
 });
 
