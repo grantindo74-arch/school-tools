@@ -11,7 +11,7 @@
 
 ## Git & GitHub Account Rules
 - **Target GitHub Account**: `grantindo74-arch` (personal account — **NOT** `grantbuildswithai-creator`).
-- **Repo-Local Git Identity**: Configured in `.git/config` as `grantindo74-arch <grantindo74@gmail.com>`.
+- **Repo-Local Git Identity**: Configured in `.git/config` as `grantindo74-arch <328732886+grantindo74-arch@users.noreply.github.com>` (GitHub's private no-reply address, so no real email is published on new commits in this public repo; switched 2026-12-13). After a fresh clone, set it again with `git config --local user.email "328732886+grantindo74-arch@users.noreply.github.com"`.
 - **Before creating a remote repo or pushing**: Run `gh auth switch --user grantindo74-arch` and verify with `gh auth status` so commits and pushes always use the personal account.
 - **Remote Repo Status**: Public repo live at `https://github.com/grantindo74-arch/school-tools` (GitHub Pages hosting planned).
 - **Google Drive Folder**: `Antigravity/school-tools` on `grantbuildswithai@gmail.com` (`Shared: false`, folder ID `17UHbQ4V2pdeoH2JXiQT7bF2qQ0f5KPFS`, URL `https://drive.google.com/drive/folders/17UHbQ4V2pdeoH2JXiQT7bF2qQ0f5KPFS`).
