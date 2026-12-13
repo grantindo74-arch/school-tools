@@ -255,7 +255,7 @@ export const ASSIGNED_SETS: AssignedSet[] = [
     title: 'Algebra & Quadratics — Targeted Follow-Up',
     topicScope: 'Algebra & Quadratics Only',
     estimatedMinutes: 15,
-    status: 'assigned',
+    status: 'reviewed',
     instructions:
       'Write Set #02 at the top of your notebook page. Focus on: (1) setting equations to 0 before flipping all signs, (2) multiplying by the outside factor a when balancing, and (3) testing BOTH equations and writing full explanations.',
     problems: [
@@ -354,6 +354,128 @@ export const ASSIGNED_SETS: AssignedSet[] = [
         ],
       },
     ],
+    review: {
+      reviewedDate: '2026-12-13',
+      focusTakeaway:
+        'Major step forward: rearranging to = 0, flipping every sign, balancing a ≠ 1 when completing the square, testing both equations in system proofs, and writing clear units all clicked cleanly. Two quick habits left to lock in: (1) always write domain restrictions (e.g., x ≠ ±3) at the very top of rational equations and reject extraneous roots, and (2) do a 2-second sanity check on basic mental facts (like 9 × 3 = 27 and √64 = 8) and keep standard inequality notation (-8 < k + 4 < 8 instead of k + 4 < ±8).',
+      problemFeedback: [
+        {
+          problemId: 'set02-q1',
+          status: 'minor-slip',
+          whatWorked:
+            'Cleared the LCD cleanly, distributed -x(x - 3) as -x² + 3x, multiplied EVERY term on both sides by -1 (x² - 7x - 12 = -24), added 24 to set equal to 0 (x² - 7x + 12 = 0), and solved accurately for x = 3 or x = 4.',
+          proceduralNote:
+            'Missing the domain restriction check: write x ≠ 3, -3 on line 1 and reject x = 3 as an extraneous root (it makes x - 3 = 0 in the denominator), leaving x = 4 as the only valid solution.',
+        },
+        {
+          problemId: 'set02-q2',
+          status: 'minor-slip',
+          whatWorked:
+            'Part (b) completing-the-square algebra was spotless: factored 3, balanced 3 × 9 = 27 cleanly to get 3(x - 3)² = 42, kept all radical signs and ±, and reached exact x = 3 ± √14. Part (a) showed the exact balancing concept (multiplying 9 by the outside factor 3).',
+          proceduralNote:
+            'Quick arithmetic slip in the part (a) sentence: wrote 9 × 3 = 18 instead of 27 (even though part (b) used 27 accurately right next to it). A 2-second sanity check catches that instantly.',
+        },
+        {
+          problemId: 'set02-q3',
+          status: 'solid',
+          whatWorked:
+            'Tested BOTH Equation 1 and Equation 2 cleanly side by side, identified that (2, 7) lies on Graph 2 only, and explicitly concluded that it is not a solution to the system.',
+          proceduralNote:
+            'Full marks. Tiny notation polish: write 10 ≠ 8 (instead of 10 = 8) on the false equation line.',
+        },
+        {
+          problemId: 'set02-q4',
+          status: 'minor-slip',
+          whatWorked:
+            'Part (a) wrote the exact inequality setup (k + 4)² - 4(16)(1) < 0 and correctly structured a bounded middle interval. Part (b) nailed the area model, optimal dimensions w = 30 m and l = 60 m, and maximum area A = 1800 m² with clear units and legible digits.',
+          proceduralNote:
+            'In part (a), evaluated √64 as 4 instead of 8 (leading to -8 < k < 0 instead of -12 < k < 4), and avoid writing "< ±" — write the compound inequality -8 < k + 4 < 8 instead. In part (b), keep A(w) = -2w² + 120w as a downward-opening function rather than flipping its signs to 2w² - 120w without an "= 0".',
+        },
+      ],
+      solutions: {
+        'set02-q1': {
+          steps: [
+            {
+              label: 'Excluded values & LCD',
+              latex: 'x \\neq 3,\\; x \\neq -3;\\quad \\text{LCD} = (x - 3)(x + 3)',
+            },
+            {
+              label: 'Clear denominators & distribute -x(x - 3)',
+              latex: '4(x + 3) - x(x - 3) = 24 \\implies 4x + 12 - x^2 + 3x = 24',
+            },
+            {
+              label: 'Set equal to 0 & flip every sign',
+              latex: '-x^2 + 7x - 12 = 0 \\implies x^2 - 7x + 12 = 0',
+            },
+            {
+              label: 'Factor & reject extraneous root',
+              latex: '(x - 3)(x - 4) = 0 \\implies x = 3\\text{ (extraneous) or } x = 4',
+            },
+          ],
+          finalAnswerLatex: 'x = 4\\; (x = 3\\text{ rejected as extraneous})',
+          trapNotes: [
+            'Always state domain restrictions x ≠ ±3 at the very start so you remember to reject extraneous roots.',
+          ],
+        },
+        'set02-q2': {
+          steps: [
+            {
+              label: 'Part (a) Balancing explanation',
+              text: 'Add 3 × 9 = 27 to the right-hand side (15), because adding +9 inside 3(x² − 6x + 9) adds 27 to the left-hand side.',
+            },
+            {
+              label: 'Part (b) Balance & divide by 3',
+              latex: '3(x^2 - 6x + 9) = 15 + 27 \\implies 3(x - 3)^2 = 42 \\implies (x - 3)^2 = 14',
+            },
+            {
+              label: 'Take square roots',
+              latex: 'x - 3 = \\pm \\sqrt{14} \\implies x = 3 \\pm \\sqrt{14}',
+            },
+          ],
+          finalAnswerLatex: 'x = 3 \\pm \\sqrt{14}',
+          trapNotes: [
+            'Double-check basic mental facts (9 × 3 = 27) in written explanations so they match your algebra.',
+          ],
+        },
+        'set02-q3': {
+          steps: [
+            {
+              label: 'Test Equation 1 with (2, 7)',
+              latex: '7 + 3 = 2(2 + 2) \\implies 10 \\neq 8\\; (\\text{False — does not lie on Graph 1})',
+            },
+            {
+              label: 'Test Equation 2 with (2, 7)',
+              latex: '7 - 1 = 2(5 - 2) \\implies 6 = 6\\; (\\text{True — lies on Graph 2})',
+            },
+          ],
+          finalAnswerLatex: '\\text{(2, 7) lies on Graph 2 only; NOT a solution to the system}',
+          trapNotes: [
+            'Use ≠ clearly on a false test line (10 ≠ 8).',
+          ],
+        },
+        'set02-q4': {
+          steps: [
+            {
+              label: 'Part (a) Discriminant < 0 (remember √64 = 8)',
+              latex: '(k + 4)^2 - 4(1)(16) < 0 \\implies (k + 4)^2 < 64 \\implies -8 < k + 4 < 8 \\implies -12 < k < 4',
+            },
+            {
+              label: 'Part (b) Area model & vertex',
+              latex: 'A(w) = w(120 - 2w) = -2w^2 + 120w,\\quad w = -\\frac{120}{2(-2)} = 30\\text{ m}',
+            },
+            {
+              label: 'Length & maximum area with units',
+              latex: 'l = 120 - 2(30) = 60\\text{ m},\\quad A_{\\max} = 30 \\times 60 = 1800\\text{ m}^2',
+            },
+          ],
+          finalAnswerLatex: '\\text{a) } -12 < k < 4;\\quad \\text{b) } w = 30\\text{ m},\\; l = 60\\text{ m},\\; A_{\\max} = 1800\\text{ m}^2',
+          trapNotes: [
+            'Never write "< ±": write a bounded compound inequality (-8 < k + 4 < 8).',
+            'Slow down on basic square roots (√64 = 8, not 4).',
+          ],
+        },
+      },
+    },
   },
   {
     id: 'SET-03',

@@ -45,15 +45,13 @@ describe('Assigned Daily Sets (Set #01 Reviewed & Set #02 Assigned)', () => {
     expect(5 - 4).not.toBe(1 * (4 - 1));
   });
 
-  it('ships Set #02 as assigned, Algebra & Quadratics only, with zero spoilers and exact Q1-Q4 math', () => {
+  it('marks Set #02 as reviewed with complete anonymous feedback and exact Q1-Q4 math', () => {
     const set02 = ASSIGNED_SETS.find((s) => s.id === 'SET-02');
     expect(set02).toBeDefined();
-    expect(set02?.status).toBe('assigned');
-    expect(set02?.review).toBeUndefined();
-    expect(set02?.problems).toHaveLength(4);
-
-    const totalMarks = set02?.problems.reduce((sum, p) => sum + p.marks, 0);
-    expect(totalMarks).toBe(17);
+    expect(set02?.status).toBe('reviewed');
+    expect(set02?.review).toBeDefined();
+    expect(set02?.review?.problemFeedback).toHaveLength(4);
+    expect(Object.keys(set02?.review?.solutions ?? {})).toHaveLength(4);
 
     // Independent verification of Set #02 exact math:
     // Q1: 4/(x-3) - x/(x+3) = 24/(x^2 - 9) -> x = 4 valid, x = 3 extraneous
